@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Health Monitor</title>
+    <meta name="description" content="Non-invasive blood health analyzer dashboard powered by ESP32">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Ambient background blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="dashboard">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Health Monitor</h1>
+                    <p class="subtitle">Non-Invasive Blood Analyzer</p>
+                </div>
+            </div>
+
+            <div class="connection">
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span class="status-text" id="statusText">Disconnected</span>
+                </div>
+                <button class="connect-btn" id="connectBtn" onclick="connectBLE()">
+                    <i class="fas fa-bluetooth-b"></i>
+                    <span>Connect Device</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Metrics Cards -->
+        <div class="cards-grid">
+
+            <!-- Heart Rate -->
+            <div class="card card-hr" data-metric="hr">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-heart"></i></div>
+                    <span class="health-badge" id="hr-badge">--</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-label">Heart Rate</p>
+                    <div class="card-value-row">
+                        <h2 class="card-value" id="hr">--</h2>
+                        <span class="card-unit">bpm</span>
+                    </div>
+                </div>
+                <div class="card-chart">
+                    <canvas id="chart-hr"></canvas>
+                </div>
+                <div class="card-bar"></div>
+            </div>
+
+            <!-- SpO2 -->
+            <div class="card card-spo2" data-metric="spo2">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-lungs"></i></div>
+                    <span class="health-badge" id="spo2-badge">--</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-label">SpO2</p>
+                    <div class="card-value-row">
+                        <h2 class="card-value" id="spo2">--</h2>
+                        <span class="card-unit">%</span>
+                    </div>
+                </div>
+                <div class="card-chart">
+                    <canvas id="chart-spo2"></canvas>
+                </div>
+                <div class="card-bar"></div>
+            </div>
+
+            <!-- Temperature -->
+            <div class="card card-temp" data-metric="temp">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-temperature-half"></i></div>
+                    <span class="health-badge" id="temp-badge">--</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-label">Temperature</p>
+                    <div class="card-value-row">
+                        <h2 class="card-value" id="temp">--</h2>
+                        <span class="card-unit">°C</span>
+                    </div>
+                </div>
+                <div class="card-chart">
+                    <canvas id="chart-temp"></canvas>
+                </div>
+                <div class="card-bar"></div>
+            </div>
+
+            <!-- Hydration -->
+            <div class="card card-hyd" data-metric="hyd">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-droplet"></i></div>
+                    <span class="health-badge" id="hyd-badge">--</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-label">Hydration</p>
+                    <div class="card-value-row">
+                        <h2 class="card-value" id="hyd">--</h2>
+                        <span class="card-unit">%</span>
+                    </div>
+                </div>
+                <div class="card-chart">
+                    <canvas id="chart-hyd"></canvas>
+                </div>
+                <div class="card-bar"></div>
+            </div>
+
+            <!-- Hemoglobin -->
+            <div class="card card-hb" data-metric="hb">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-syringe"></i></div>
+                    <span class="health-badge" id="hb-badge">--</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-label">Hemoglobin</p>
+                    <div class="card-value-row">
+                        <h2 class="card-value" id="hb">--</h2>
+                        <span class="card-unit">g/dL</span>
+                    </div>
+                </div>
+                <div class="card-chart">
+                    <canvas id="chart-hb"></canvas>
+                </div>
+                <div class="card-bar"></div>
+            </div>
+
+            <!-- Glucose -->
+            <div class="card card-glucose" data-metric="glucose">
+                <div class="card-top">
+                    <div class="card-icon"><i class="fas fa-candy-cane"></i></div>
+                    <span class="health-badge" id="glucose-badge">--</span>
+                </div>
+                <div class="card-body">
+                    <p class="card-label">Glucose</p>
+                    <div class="card-value-row">
+                        <h2 class="card-value" id="glucose">--</h2>
+                        <span class="card-unit">mg/dL</span>
+                    </div>
+                </div>
+                <div class="card-chart">
+                    <canvas id="chart-glucose"></canvas>
+                </div>
+                <div class="card-bar"></div>
+            </div>
+
+        </div>
+
+        <!-- Large Charts Section -->
+        <section class="charts-section">
+            <h2 class="section-title"><i class="fas fa-chart-line"></i> Live Trends</h2>
+            <div class="charts-grid">
+                <div class="chart-panel">
+                    <h3>Heart Rate & SpO2</h3>
+                    <canvas id="chart-combo-1"></canvas>
+                </div>
+                <div class="chart-panel">
+                    <h3>Temperature & Hydration</h3>
+                    <canvas id="chart-combo-2"></canvas>
+                </div>
+                <div class="chart-panel chart-panel-full">
+                    <h3>Hemoglobin & Glucose</h3>
+                    <canvas id="chart-combo-3"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by <strong>ESP32</strong> &bull; Web Bluetooth API</p>
+        </footer>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

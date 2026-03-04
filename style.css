@@ -1,0 +1,682 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #06080f;
+    color: #e2e8f0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ===== Ambient Background Blobs ===== */
+.bg-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: #3b82f6;
+    top: -120px;
+    left: -100px;
+    animation: float-blob 18s ease-in-out infinite;
+}
+
+.blob-2 {
+    width: 400px;
+    height: 400px;
+    background: #8b5cf6;
+    bottom: -80px;
+    right: -60px;
+    animation: float-blob 22s ease-in-out infinite reverse;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    background: #06b6d4;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: float-blob 15s ease-in-out infinite 3s;
+}
+
+@keyframes float-blob {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    33% {
+        transform: translate(30px, -20px) scale(1.05);
+    }
+
+    66% {
+        transform: translate(-20px, 20px) scale(0.95);
+    }
+}
+
+/* ===== Dashboard Container ===== */
+.dashboard {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ef4444, #f97316);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(239, 68, 68, 0.3);
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    14% {
+        transform: scale(1.08);
+    }
+
+    28% {
+        transform: scale(1);
+    }
+
+    42% {
+        transform: scale(1.08);
+    }
+
+    56% {
+        transform: scale(1);
+    }
+}
+
+.logo-text h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
+}
+
+/* ===== Connection Area ===== */
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    transition: background 0.4s ease;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+.status-dot.connected {
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+.status-dot.reconnecting {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+    animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.status-text {
+    color: #94a3b8;
+}
+
+/* ===== Connect Button ===== */
+.connect-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+}
+
+.connect-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(37, 99, 235, 0.45);
+}
+
+.connect-btn:active {
+    transform: translateY(0);
+}
+
+.connect-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.connect-btn i {
+    font-size: 1.1rem;
+}
+
+/* ===== Cards Grid ===== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* ===== Individual Card ===== */
+.card {
+    position: relative;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+    border-radius: 20px;
+    padding: 20px 20px 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(148, 163, 184, 0.15);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Card bottom accent bar */
+.card-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 0 0 20px 20px;
+    opacity: 0.8;
+    transition: height 0.3s ease, opacity 0.3s ease;
+}
+
+.card:hover .card-bar {
+    height: 4px;
+    opacity: 1;
+}
+
+/* ===== Card Top Row (icon + badge) ===== */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+/* ===== Card Icon ===== */
+.card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.1);
+}
+
+/* ===== Health Status Badge ===== */
+.health-badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: all 0.3s ease;
+}
+
+.health-badge.status-low {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.health-badge.status-normal {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.health-badge.status-high {
+    background: rgba(249, 115, 22, 0.15);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.3);
+}
+
+.health-badge.status-abnormal {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    animation: badge-pulse 2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.15);
+    }
+}
+
+/* ===== Card Body ===== */
+.card-body {
+    width: 100%;
+}
+
+.card-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.card-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.card-value {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    transition: color 0.3s ease;
+}
+
+.card-unit {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #64748b;
+}
+
+/* ===== Mini Sparkline Chart ===== */
+.card-chart {
+    width: 100%;
+    height: 50px;
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.card-chart canvas {
+    width: 100% !important;
+    height: 50px !important;
+}
+
+/* ===== Per-Card Theming ===== */
+
+/* Heart Rate - Red */
+.card-hr .card-icon {
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+}
+
+.card-hr .card-value {
+    color: #f87171;
+}
+
+.card-hr .card-bar {
+    background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+.card-hr:hover {
+    box-shadow: 0 20px 50px rgba(239, 68, 68, 0.12);
+}
+
+/* SpO2 - Blue */
+.card-spo2 .card-icon {
+    background: rgba(59, 130, 246, 0.12);
+    color: #60a5fa;
+}
+
+.card-spo2 .card-value {
+    color: #60a5fa;
+}
+
+.card-spo2 .card-bar {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+}
+
+.card-spo2:hover {
+    box-shadow: 0 20px 50px rgba(59, 130, 246, 0.12);
+}
+
+/* Temperature - Amber */
+.card-temp .card-icon {
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+}
+
+.card-temp .card-value {
+    color: #fbbf24;
+}
+
+.card-temp .card-bar {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+}
+
+.card-temp:hover {
+    box-shadow: 0 20px 50px rgba(245, 158, 11, 0.12);
+}
+
+/* Hydration - Cyan */
+.card-hyd .card-icon {
+    background: rgba(6, 182, 212, 0.12);
+    color: #22d3ee;
+}
+
+.card-hyd .card-value {
+    color: #22d3ee;
+}
+
+.card-hyd .card-bar {
+    background: linear-gradient(90deg, #06b6d4, #10b981);
+}
+
+.card-hyd:hover {
+    box-shadow: 0 20px 50px rgba(6, 182, 212, 0.12);
+}
+
+/* Hemoglobin - Purple */
+.card-hb .card-icon {
+    background: rgba(139, 92, 246, 0.12);
+    color: #a78bfa;
+}
+
+.card-hb .card-value {
+    color: #a78bfa;
+}
+
+.card-hb .card-bar {
+    background: linear-gradient(90deg, #8b5cf6, #ec4899);
+}
+
+.card-hb:hover {
+    box-shadow: 0 20px 50px rgba(139, 92, 246, 0.12);
+}
+
+/* Glucose - Green */
+.card-glucose .card-icon {
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+}
+
+.card-glucose .card-value {
+    color: #34d399;
+}
+
+.card-glucose .card-bar {
+    background: linear-gradient(90deg, #10b981, #6ee7b7);
+}
+
+.card-glucose:hover {
+    box-shadow: 0 20px 50px rgba(16, 185, 129, 0.12);
+}
+
+/* ===== Value Update Animation ===== */
+@keyframes value-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    40% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.card-value.updating {
+    animation: value-pop 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ===== Charts Section ===== */
+.charts-section {
+    margin-top: 40px;
+}
+
+.section-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title i {
+    color: #60a5fa;
+    font-size: 1rem;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.chart-panel {
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+    border-radius: 20px;
+    padding: 20px;
+    transition: border-color 0.3s ease;
+}
+
+.chart-panel:hover {
+    border-color: rgba(148, 163, 184, 0.15);
+}
+
+.chart-panel h3 {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+}
+
+.chart-panel canvas {
+    width: 100% !important;
+    height: 180px !important;
+}
+
+.chart-panel-full {
+    grid-column: 1 / -1;
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid rgba(148, 163, 184, 0.07);
+}
+
+.footer p {
+    font-size: 0.78rem;
+    color: #475569;
+    font-weight: 500;
+}
+
+.footer strong {
+    color: #94a3b8;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-panel-full {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        padding: 24px 16px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    .connection {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .card {
+        padding: 16px 16px 6px;
+        border-radius: 16px;
+    }
+
+    .card-value {
+        font-size: 1.7rem;
+    }
+
+    .card-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .logo-text h1 {
+        font-size: 1.3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .connection {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .connect-btn {
+        justify-content: center;
+    }
+}
